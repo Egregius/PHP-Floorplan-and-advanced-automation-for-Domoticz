@@ -7,9 +7,9 @@ if ($status=='On') {
 	}
 	setNextubeMode();
 } elseif ($status=='Off'&&$d['weg']->s==0) {
-	$am=strtotime('6:00');
-	$pm=strtotime('20:00');
-	if($d['boseliving']->s=='Off'&&$time>=$am&&$time<$pm) sw('boseliving', 'On', basename(__FILE__).':'.__LINE__);
+	$am=strtotime('7:00');
+	$pm=strtotime('19:00');
+	if($d['boseliving']->s=='Off'&&$time>=$am&&$time<$pm&&past('boseliving') > 60 ) sw('boseliving', 'On', basename(__FILE__).':'.__LINE__);
 	elseif($d['dag']->s<0) sl('zithoek',15,basename(__FILE__).':'.__LINE__);
 	setNextubeMode();
 }
