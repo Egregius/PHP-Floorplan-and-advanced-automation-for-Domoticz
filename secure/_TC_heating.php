@@ -63,7 +63,7 @@ if ($d['alex_set']->s!=$Setalex) {
 $Setliving = 14;
 $prevSet   = $d['living_start_temp']->m ?? 0;
 if (($d['living_set']->m==0 || $d['living_set']->m==2) && $d['weg']->s<=1) {
-	$living    = $d['living_temp']->s;
+	$living    = $d['living_temp']->s+$d['living_temp']->i;
 	$mode      = $d['heating']->s;
 	$weg       = $d['weg']->s;
 	if ($d['living_set']->m == 2) $weg = 0;

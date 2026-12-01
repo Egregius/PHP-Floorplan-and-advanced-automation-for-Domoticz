@@ -44,7 +44,7 @@ if ($d['weg']->s>2&&$d['badkamer_set']->m==0&&$d['n']>-50) {
 	}
 	$setBath       = 10;$m2.=__LINE__.' ';
 	$target    = 20.5;
-	$badkamer  = $d['badkamer_temp']->s;
+	$badkamer  = $d['badkamer_temp']->s+$d['badkamer_temp']->i;
 	$buitenTempStart = round($d['buiten_temp']->s / 0.5) * 0.5;
 	$mode      = $d['heating']->s;
 	
@@ -169,7 +169,7 @@ if (isset($setBath)&&$d['heating']->s>=0) {
 		$d['badkamer_set']->s=$setBath;
 	}
 }
-$temp = (float)$d['badkamer_temp']->s;
+$temp = (float)$d['badkamer_temp']->s+$d['badkamer_temp']->i;
 $set = (float)$d['badkamer_set']->s;
 $difbadkamer = $set - $temp;
 if ($d['heating']->s >= 2) {
