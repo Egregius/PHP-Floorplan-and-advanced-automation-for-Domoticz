@@ -8,7 +8,7 @@ $aanna = (1/(21-$d['buiten_temp']->s))*6000; if ($aanna<1000) $aanna=1000;
 $uitna  = (21-$d['buiten_temp']->s)*60; if ($uitna<1195) $uitna=1195; elseif ($uitna>2395) $uitna=2395;
 $pastbrander = past('brander');
 
-lg('temp = '.$d['living_temp']->s.' trend = '.$d['living_temp']->i.' difliving = '.$difliving.' difgas = '.$difgas.' pastbrander = '.$pastbrander.' aanna = '.$aanna);
+//lg('temp = '.$d['living_temp']->s.' trend = '.$d['living_temp']->i.' difliving = '.$difliving.' difgas = '.$difgas.' pastbrander = '.$pastbrander.' aanna = '.$aanna);
 
 if ($difgas <= -1 && $d['brander']->s=="Off" && $pastbrander>$aanna*0.5 && $d['n']>-500 && $d['buiten_temp']->s<=10) sw('brander','On','difgas='.$difgas.' aanna='.$aanna.' '.basename(__FILE__) . ':' . __LINE__);
 elseif ($difgas <= -0.5 && $d['brander']->s=="Off" && $pastbrander>$aanna*0.6 && $d['n']>-500 && $d['buiten_temp']->s<=9) sw('brander','On','difgas='.$difgas.' aanna='.$aanna.' '.basename(__FILE__) . ':' . __LINE__);
