@@ -208,7 +208,6 @@ if ($tvActive && $d['bose101']->s == 'On' && $otherSpeakersOff && past('bose101'
 		$boseSetVolume = 0;
 	}
 }
-
 if($otherSpeakersOff&&$d['guy']->s=='thuis'&&$d['boseliving']->s=='Off'&&$d['boseliving']->m!='Off') storem('boseliving','Off', basename(__FILE__) . ':' . __LINE__, 'cron2');
 
 if ($d['weg']->s==0&&$d['auto']->s=='On') {

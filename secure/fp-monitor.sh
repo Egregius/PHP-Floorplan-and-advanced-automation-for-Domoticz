@@ -9,7 +9,7 @@ LOCK_FILE="/tmp/backup_cleanup_last_run"
 EXCLUDE_FILE="/var/www/backup_exclude.list"
 LOG_BASE="/var/log/fp-monitor-www"
 VERSION_DIR="/tmp"
-COOLDOWN_SEC=60
+COOLDOWN_SEC=30
 LAST_BACKUP=0
 
 DB_HOST="192.168.30.23"
@@ -280,7 +280,6 @@ cleanup() {
 
     /bin/date +%Y%m%d%H > "$LOCK_FILE"
 }
-
 # ─── Hoofdlus: events verwerken (geen subshell voor LAST_BACKUP) ──────────────
 while IFS= read -r LINE; do
     if [[ "$LINE" =~ ^(Setting\ up|Watches\ |Couldn\'t\ watch) ]]; then
@@ -302,7 +301,7 @@ while IFS= read -r LINE; do
     fi
 
     case "$(basename "$FILE")" in
-        *.sh|*.py|*.gz|config.php)
+        *.sh|*.py|*.gz|*.php)
             NOW=$(date +%s)
             if (( NOW - LAST_BACKUP < COOLDOWN_SEC )); then continue; fi
             sleep 2
