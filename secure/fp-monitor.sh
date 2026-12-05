@@ -165,7 +165,8 @@ delete_backup_from_db() {
     s_esc=$(sql_escape "$SERVER_NAME")
     v_esc=$(sql_escape "$ver")
     now_sql=$(date '+%Y-%m-%d %H:%M:%S')
-    sql_exec "UPDATE fp_mon_runs SET purged_at = '$now_sql' WHERE server_name = '$s_esc' AND backup_version = '$v_esc';" >/dev/null 2>&1 || true}
+    sql_exec "UPDATE fp_mon_runs SET purged_at = '$now_sql' WHERE server_name = '$s_esc' AND backup_version = '$v_esc';" >/dev/null 2>&1 || true
+}
 
 # ─── Backup uitvoeren ─────────────────────────────────────────────────────────
 execute_backup() {
@@ -250,19 +251,19 @@ cleanup() {
                 /bin/rm -rf "$d"
                 delete_backup_from_db "$d"
                 continue
-            elif [ "$age" -ge 2592000 ]; then
+            elif [ "$age" -ge 7776000 ]; then
                 [[ "${d:0:6}" != "${prev:0:6}" ]] && keep=1
-            elif [ "$age" -ge 1209600 ]; then
+            elif [ "$age" -ge 5184000 ]; then
                 [[ "${d:0:7}" != "${prev:0:7}" ]] && keep=1
-            elif [ "$age" -ge 604800 ]; then
+            elif [ "$age" -ge 2592000 ]; then
                 [[ "${d:0:8}" != "${prev:0:8}" ]] && keep=1
-            elif [ "$age" -ge 259200 ]; then
+            elif [ "$age" -ge 1209600 ]; then
                 [[ "${d:0:9}" != "${prev:0:9}" ]] && keep=1
-            elif [ "$age" -ge 86400 ]; then
+            elif [ "$age" -ge 604800 ]; then
                 [[ "${d:0:10}" != "${prev:0:10}" ]] && keep=1
-            elif [ "$age" -ge 14400 ]; then
+            elif [ "$age" -ge 259200 ]; then
                 [[ "${d:0:11}" != "${prev:0:11}" ]] && keep=1
-            elif [ "$age" -ge 3600 ]; then
+            elif [ "$age" -ge 129600 ]; then
                 [[ "${d:0:12}" != "${prev:0:12}" ]] && keep=1
             else
                 [[ "${d:0:13}" != "${prev:0:13}" ]] && keep=1
