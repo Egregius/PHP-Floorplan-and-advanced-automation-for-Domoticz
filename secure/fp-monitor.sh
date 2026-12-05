@@ -160,12 +160,12 @@ VALUES
 }
 
 delete_backup_from_db() {
-    local ver="${1%/}"
-    local s_esc v_esc
+	local ver="${1%/}"
+    local s_esc v_esc now_sql
     s_esc=$(sql_escape "$SERVER_NAME")
     v_esc=$(sql_escape "$ver")
-    sql_exec "DELETE FROM fp_mon_runs WHERE server_name = '$s_esc' AND backup_version = '$v_esc';" >/dev/null 2>&1 || true
-}
+    now_sql=$(date '+%Y-%m-%d %H:%M:%S')
+    sql_exec "UPDATE fp_mon_runs SET purged_at = '$now_sql' WHERE server_name = '$s_esc' AND backup_version = '$v_esc';" >/dev/null 2>&1 || true}
 
 # ─── Backup uitvoeren ─────────────────────────────────────────────────────────
 execute_backup() {
